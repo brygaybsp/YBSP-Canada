@@ -1238,9 +1238,12 @@ window.YBSP_FR_EN = {'':'','a-propos':'about','programmes':'programs','impliquez
   gtag('js', new Date());
   gtag('config', 'AW-18508701653');
 </script>
+<link rel="stylesheet" href="/holiday-banner.css">
+<script>(function(){var e=Date.parse('2027-01-05T23:59:59-05:00'),d=false;try{d=sessionStorage.getItem('ybsp_hb_2026_dismissed')==='1'}catch(x){}if(Date.now()>e||d)document.documentElement.classList.add('ybsp-hb-hidden')})();</script>
 </head>
 <body>
 <a class="skip-link" data-i18n="skip_link" href="#main-content">Skip to main content</a>
+<aside id="ybsp-holiday-banner" class="ybsp-hb" role="region" aria-label="Holiday announcement"><span class="ybsp-hb__snow" aria-hidden="true"></span><div class="ybsp-hb__inner"><p class="ybsp-hb__text" id="ybsp-hb-text">Happy holidays from YBSP Canada. Thank you for building a stronger Ottawa-Gatineau with us. See you in 2027.</p><button type="button" class="ybsp-hb__dismiss" id="ybsp-hb-dismiss" aria-label="Dismiss holiday announcement"><svg width="16" height="16" viewBox="0 0 16 16" fill="none" aria-hidden="true" focusable="false"><path d="M3.5 3.5L12.5 12.5M12.5 3.5L3.5 12.5" stroke="currentColor" stroke-width="2" stroke-linecap="round"/></svg></button></div></aside>
 <!-- TOP UTILITY BAR -->
 <!-- MAIN NAVIGATION -->
 <!-- TOP RIGHT UTILITY BAR: LANGUAGE SWITCHER AT THE VERY TOP RIGHT, DIRECTLY ABOVE DONATE -->
@@ -2300,5 +2303,6 @@ document.querySelectorAll('[data-year]').forEach(function(el){ el.textContent = 
   } catch (e) {}
 })();
 </script>
+<script src="/holiday-banner.js" defer></script>
 </body>
 </html>
