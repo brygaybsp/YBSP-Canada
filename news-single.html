@@ -1054,7 +1054,17 @@ window.YBSP_FR_EN = {'':'','a-propos':'about','programmes':'programs','impliquez
 
 .lang-btn { min-width: 28px; min-height: 28px; display: inline-flex; align-items: center; justify-content: center; }
 </style>
-<link rel="stylesheet" href="holiday-banner.css">
+<style>html.ybsp-hb-hidden #ybsp-holiday-banner{display:none!important}
+.ybsp-hb{position:relative;width:100%;box-sizing:border-box;background:#0B1C3D;color:#F4F6F9;font-family:inherit;border-bottom:3px solid transparent;border-image:linear-gradient(90deg,#10B981,#F59E0B,#10B981) 1;overflow:hidden}
+.ybsp-hb__snow{position:absolute;inset:0;pointer-events:none;background-image:radial-gradient(circle 1.5px at 7% 28%,rgba(244,246,249,.38) 99%,transparent),radial-gradient(circle 1px at 31% 22%,rgba(244,246,249,.28) 99%,transparent),radial-gradient(circle 1px at 66% 24%,rgba(244,246,249,.3) 99%,transparent),radial-gradient(circle 1px at 91% 32%,rgba(244,246,249,.34) 99%,transparent)}
+.ybsp-hb__inner{position:relative;max-width:1200px;margin:0 auto;padding:6px 8px 6px 16px;display:flex;align-items:center;justify-content:space-between;gap:8px}
+.ybsp-hb__text{margin:0;padding:6px 0;flex:1;font-size:.875rem;font-weight:500;line-height:1.45;color:#F4F6F9}
+.ybsp-hb__dismiss{flex:0 0 auto;min-width:44px;min-height:44px;border:0;border-radius:6px;background:transparent;color:#F4F6F9;display:inline-flex;align-items:center;justify-content:center;cursor:pointer}
+.ybsp-hb__dismiss:hover{background:rgba(244,246,249,.12);color:#F59E0B}
+.ybsp-hb__dismiss:focus-visible{outline:2px solid #F59E0B;outline-offset:2px;background:rgba(244,246,249,.12)}
+@media(min-width:640px){.ybsp-hb__inner{padding:6px 16px 6px 60px}.ybsp-hb__text{font-size:.9375rem;text-align:center}}
+@media(prefers-reduced-motion:reduce){.ybsp-hb__dismiss{transition:none}}
+</style>
 <script>(function(){var e=Date.parse('2027-01-05T23:59:59-05:00'),d=false;try{d=sessionStorage.getItem('ybsp_hb_2026_dismissed')==='1'}catch(x){}if(Date.now()>e||d)document.documentElement.classList.add('ybsp-hb-hidden')})();</script>
 </head>
 <body>
@@ -2023,6 +2033,7 @@ document.querySelectorAll('[data-year]').forEach(function(el){ el.textContent = 
   } catch (e) {}
 })();
 </script>
-<script src="holiday-banner.js" defer></script>
+<script>(function(){'use strict';var K='ybsp_hb_2026_dismissed',E=Date.parse('2027-01-05T23:59:59-05:00');var C={en:{r:'Holiday announcement',t:'Happy holidays from YBSP Canada. Thank you for building a stronger Ottawa-Gatineau with us. See you in 2027.',d:'Dismiss holiday announcement'},fr:{r:'Annonce des fêtes',t:'Joyeuses fêtes de la part de YBSP Canada. Merci de bâtir un Ottawa-Gatineau plus fort avec nous. À 2027.',d:'Fermer l’annonce des fêtes'}};var b=document.getElementById('ybsp-holiday-banner');if(!b)return;var t=document.getElementById('ybsp-hb-text'),x=document.getElementById('ybsp-hb-dismiss');function dis(){try{return sessionStorage.getItem(K)==='1'}catch(e){return false}}function hide(f){document.documentElement.classList.add('ybsp-hb-hidden');b.remove();if(f){var n=document.querySelector('header a,header button,main');if(n)n.focus({preventScroll:true})}}if(Date.now()>E||dis()){hide(false);return}function lang(){var v=document.documentElement.getAttribute('lang')||'';return v.toLowerCase().indexOf('fr')===0?'fr':'en'}function render(){var d=C[lang()];b.setAttribute('aria-label',d.r);if(t)t.textContent=d.t;if(x)x.setAttribute('aria-label',d.d)}render();new MutationObserver(render).observe(document.documentElement,{attributes:true,attributeFilter:['lang']});if(x)x.addEventListener('click',function(){try{sessionStorage.setItem(K,'1')}catch(e){}hide(true)});})();
+</script>
 </body>
 </html>
